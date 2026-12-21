@@ -1,0 +1,360 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  FOLIO: a personal terminal & editor theme (reference document)
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+#  Not tied to any tool. Each section says what a value is *for*, so it can be
+#  translated into Ghostty, Cursor/VS Code, Starship, bat, delta, etc. by hand.
+#
+#  The idea, in two lines:
+#    dark  = the show. Monokai Remastered on near-true black; colour does the work.
+#            Looks its best on the MBP's XDR mini-LED panel.
+#    light = the book. Warm ink on paper (from the krish-frontend-style palette);
+#            typography does the work and colour is scarce.
+#  The two modes deliberately do NOT share a colour language. Light has its own mood.
+#
+#  Plus one "wildcard": each new session picks a random accent from 8 pigments,
+#  for a little surprise (see [wildcard]).
+#
+#  Contrast figures are WCAG ratios against that mode's background.
+#  4.5 = comfortable for text, 3.0 = OK for large/bold text & UI marks.
+
+[meta]
+name = "Folio"
+version = "0.1"
+updated = 2026-11-18
+
+# ───────────────────────────────────────────────────────────────────────────────
+#  TYPOGRAPHY: shared by both modes
+# ───────────────────────────────────────────────────────────────────────────────
+#  Each style of text gets its own Monaspace family, so bold and italic differ in
+#  letterform as well as weight or slant. Prefer the Var (variable) builds and
+#  fall back to the NF (Nerd Font) builds for icon glyphs.
+
+[typography]
+size = 14
+synthetic_styles = false  # never fake bold/italic (Ghostty: font-synthetic-style = false)
+weight = 400  # editors: 400; Cursor terminal currently uses 600/800, revisit
+
+[typography.families]
+regular = ["Monaspace Xenon Var", "Monaspace Xenon NF"]  # slab serif: the body
+bold = ["Monaspace Krypton Var", "Monaspace Krypton NF"]  # mechanical: structure
+italic = ["Monaspace Radon Var", "Monaspace Radon NF"]  # handwritten: asides
+bold_italic = ["Monaspace Neon Var", "Monaspace Neon NF"]  # neo-grotesque: names
+# Decision: bold-italic is Neon everywhere. Cursor's rule names said "Argon",
+# Ghostty used Neon; Neon wins.
+
+[typography.features]
+# Same set everywhere that accepts OpenType features.
+on = ["calt", "liga", "dlig", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08", "ss09", "cv11", "cv31", "cv32", "cv62"]
+values = { cv01 = 2 }  # zero: 1 plain, 2 slash (chosen), 3 reverse slash, 4 cut-out slash
+# Ghostty: font-feature = "cv01"2   CSS/VS Code: 'cv01' 2
+# Note: Cursor's terminal feature list omits cv62 and dlig; add them for parity.
+
+# Semantic roles → face. This is the core of the light theme and also applies in dark.
+# Colours for each role are under [dark.syntax] / [light.syntax].
+[typography.roles]
+comment = "italic"  # Radon, the margin note
+doc_comment = "italic"  # Radon
+decorator = "italic"  # Radon: @decorators, attributes, annotations
+keyword = "bold"  # Krypton: if, def, return, import, self/this
+type = "bold"  # Krypton: classes, types, inherited classes
+function = "bold_italic"  # Neon: definitions and calls
+constant = "bold_italic"  # Neon: constants, enums, numbers, true/false/None
+string = "regular"  # Xenon
+default = "regular"  # Xenon
+
+# ───────────────────────────────────────────────────────────────────────────────
+#  CHROME: window, cursor, behaviour (both modes)
+# ───────────────────────────────────────────────────────────────────────────────
+
+[chrome]
+padding = { x = 4, y = 4 }
+titlebar = "transparent"
+cursor_style = "block"
+cursor_blink = false  # Cursor's terminal currently blinks a line; consider matching
+hide_mouse_while_typing = true
+copy_on_select = "clipboard"
+option_as_alt = true
+bell = "system"
+mode_switching = "follow macOS appearance"
+# Ghostty: theme = light:Folio Light,dark:Folio Dark
+# (custom theme files live in ~/.config/ghostty/themes/)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  DARK: "the show"
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Base: Monokai Remastered, values exactly as Ghostty ships them.
+#  In Cursor there is no built-in "Remastered", so use built-in "Monokai" and
+#  override editor/terminal backgrounds to #0c0c0c to get the same black.
+
+[dark.base]
+background = "#0c0c0c"  # near-true black; deep on mini-LED
+foreground = "#d9d9d9"  # 13.9
+cursor = "#fc971f"  # Monokai orange (or the wildcard accent)
+cursor_text = "#000000"
+selection_background = "#343434"
+selection_foreground = "#ffffff"
+
+[dark.ui]  # editor / IDE surfaces
+panel = "#121212"  # sidebars, terminal panel, status bar
+line_highlight = "#1a1a1a"
+hover = "#1f1f1f"
+border = "#2a2a2a"
+border_strong = "#3a3a3a"
+inline_code_bg = "#1a1a1a"
+
+[dark.ansi]  # Monokai Remastered, unchanged
+black = "#1a1a1a"  # 0
+red = "#f4005f"  # 1   4.7
+green = "#98e024"  # 2  12.1
+yellow = "#fd971f"  # 3   9.0  (Remastered's "yellow" is really orange)
+blue = "#9d65ff"  # 4   5.4  (…and its "blue" is really purple)
+magenta = "#f4005f"  # 5   identical to red, see tweaks
+cyan = "#58d1eb"  # 6  10.9
+white = "#c4c5b5"  # 7
+bright_black = "#625e4c"  # 8   3.0  (dim; see tweaks)
+bright_red = "#f4005f"  # 9
+bright_green = "#98e024"  # 10
+bright_yellow = "#e0d561"  # 11 12.9
+bright_blue = "#9d65ff"  # 12
+bright_magenta = "#f4005f"  # 13
+bright_cyan = "#58d1eb"  # 14
+bright_white = "#f6f6ef"  # 15
+
+# Optional small tweaks. Each one is independent; apply any, all, or none.
+# Default is none: the theme above is Monokai Remastered as-is.
+[dark.tweaks]
+# 1. red and magenta are the same colour, so output that uses both
+#    (diffs, linters, test runners) loses a distinction. A distinct orchid:
+magenta = "#e05fd0"  # 6.3
+bright_magenta = "#e05fd0"
+# 2. bright_black is what most tools use for "dim" text (comments, hints,
+#    autosuggestions). At 3.0 it is legible only with effort. A small lift:
+bright_black = "#797462"  # 4.2  (same hue, one step up)
+# 3. (bigger change, probably skip) a real blue for slot 4. Monokai never had one;
+#    adding it makes `ls` dirs etc. blue instead of purple.
+# blue = "#5f9ff5"           # 7.2
+
+# Alternative background: your website's olive charcoal. About the same
+# darkness as #0c0c0c with a faint warm-green cast. One line to try.
+[dark.alt_olive]
+background = "#10110c"
+panel = "#161412"
+line_highlight = "#1c1a17"
+border = "#3a352f"
+
+[dark.syntax]  # Monokai's grammar, Remastered values
+default = "#d9d9d9"
+comment = "#75715e"  # classic Monokai comment, a step brighter than ansi 8
+keyword = "#f4005f"  # also operators, storage
+type = "#58d1eb"
+function = "#98e024"
+string = "#e0d561"
+constant = "#9d65ff"  # numbers, true/false/None, enum members
+decorator = "#fd971f"
+parameter = "#fd971f"
+punctuation = "#d9d9d9"
+error = "#f4005f"
+link = "#58d1eb"
+diff = { added = "#98e024", removed = "#f4005f", changed = "#fd971f" }
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  LIGHT: "the book"
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Warm paper, warm ink, never pure white or black. Every grey leans red-yellow.
+#  Hierarchy comes from the Monaspace roles; colour marks only strings,
+#  constants, errors and diffs. Calmer than Solarized Light, which colours
+#  nearly every token with equal weight.
+
+[light.base]
+background = "#fdfcfa"  # paper white
+foreground = "#2d2a27"  # warm ink, 13.9
+cursor = "#2d2a27"  # (or the wildcard accent)
+cursor_text = "#fdfcfa"
+selection_background = "#cfc7bd"  # aged parchment, never browser blue
+selection_foreground = "#1a1816"
+
+[light.ui]
+panel = "#f8f6f3"  # paper cream: sidebars, terminal panel, status bar
+line_highlight = "#f8f6f3"
+hover = "#f0ede8"  # paper beige
+border = "#e0dcd6"  # hairline
+border_strong = "#b8b3ac"  # structural
+inline_code_bg = "#e8e4de"  # paper stone
+muted_text = "#6b6662"  # 5.5
+faint_text = "#8b8682"  # 3.5, UI only, never body text
+
+[light.ansi]
+# Earthy pigments, darkened until every text slot clears 4.5 on paper.
+# Normal = deeper, bright = a warmer/lighter sibling (still readable).
+black = "#2d2a27"  # 0  ink
+red = "#883327"  # 1  oxblood       8.0
+green = "#2f6b35"  # 2  forest        6.3
+yellow = "#7a5a12"  # 3  dark ochre    6.2  (programs assume yellow is light, so it must be dark here)
+blue = "#2a5aab"  # 4  lapis         6.5
+magenta = "#6a4a8a"  # 5  heliotrope    6.9
+cyan = "#1f6a6c"  # 6  verdigris     6.1
+white = "#d6d0c7"  # 7  warm grey     1.5  (used as a BACKGROUND by most tools)
+bright_black = "#6b6662"  # 8  muted ink     5.5  (dim text, autosuggestions)
+bright_red = "#a3472f"  # 9  terracotta    5.9
+bright_green = "#4d7a2c"  # 10 moss          5.0
+bright_yellow = "#93681a"  # 11 ochre         4.8
+bright_blue = "#4565a8"  # 12 cornflower    5.6
+bright_magenta = "#8a4a7a"  # 13 plum          6.1
+bright_cyan = "#2f7a80"  # 14 teal          4.9
+bright_white = "#f2efea"  # 15 paper shadow  1.1
+# Caveat: anything that prints *text* in white/bright_white will vanish on paper.
+# Ghostty's `minimum-contrast` (e.g. 3) rescues it. It is a global setting,
+# so check it doesn't dull Monokai in dark.
+
+[light.syntax]
+default = "#2d2a27"  # ink
+comment = "#6b6662"  # muted ink, Radon italic
+keyword = "#1a1816"  # strong ink, Krypton bold; weight, not hue
+type = "#5a4636"  # sepia, Krypton bold
+function = "#2d2a27"  # ink, Neon bold-italic; the face is the signal
+string = "#955a45"  # terracotta (5.4)
+constant = "#6a4a8a"  # heliotrope; numbers, true/false/None, enums
+decorator = "#7a5a12"  # dark ochre, Radon italic
+parameter = "#2d2a27"
+punctuation = "#6b6662"  # operators and brackets recede
+error = "#883327"  # oxblood
+link = "#2a5aab"  # lapis; dotted underline where supported
+diff = { added = "#2f6b35", removed = "#883327", changed = "#7a5a12" }
+# Rule of thumb: if a light screen of code looks "colourful", something is
+# mapped to a hue that should be ink.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  WILDCARD: one random accent per session
+# ═══════════════════════════════════════════════════════════════════════════════
+#  The base theme never changes. Each new session picks ONE of these eight
+#  pigments and uses it for a few small things. Every pigment has a dark and a
+#  light version tuned to that mode (all ≥ 3:1 as UI marks; most ≥ 4.5).
+#
+#  Where the accent goes (keep it small; it's a surprise, not a re-theme):
+#    - the cursor, in Ghostty and Cursor's integrated terminal. That's all.
+#      (The Starship prompt character can't follow: Starship can't read colours
+#      from the shell, so it would need 8 config copies. Deliberately skipped.)
+
+[wildcard.pigments]
+# dark         light
+cochineal = ["#f92672", "#9b1b30"]  # crimson
+terracotta = ["#fd971f", "#a3472f"]
+ochre = ["#e6db74", "#7a5a12"]
+malachite = ["#a6e22e", "#2f6b35"]
+verdigris = ["#58d1eb", "#1f6a6c"]
+lapis = ["#5f9ff5", "#2a5aab"]
+heliotrope = ["#ae81ff", "#6a4a8a"]
+umber = ["#d7a77a", "#5a4636"]
+
+# Live in $ZDOTDIR/shell.zsh (macOS only; same order as the table above):
+#   - each shell picks a random pigment once at startup (FOLIO_ACCENT = 1..8)
+#   - before every prompt it re-sends OSC 12 (set cursor colour) with the dark
+#     or light version for the current appearance, so it follows mode switches
+#     and recovers after programs that reset the cursor colour
+#   - `folio-accent` prints today's pigment; `folio-accent reroll` re-picks it
+#  Editing pigments: change this table AND the three arrays in shell.zsh.
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  STARSHIP: the prompt
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Live config: ~/.config/starship.toml. Starship has no light/dark support, so:
+#    - starship.toml defines three palettes with the same key names:
+#        palette      the xterm-256 reference table (name → index); not used
+#        folio_dark   active; readable xterm colours kept, dark shades brightened
+#        folio_light  earthy pigments for paper; white text becomes ink
+#    - a precmd hook in $ZDOTDIR/shell.zsh (macOS only) checks the system
+#      appearance before every prompt (~8 ms). In light mode it points
+#      STARSHIP_CONFIG at ~/.local/cache/starship/light.toml, a copy of
+#      starship.toml with `palette = 'folio_light'`. The copy is rebuilt
+#      whenever starship.toml is newer. Edit only starship.toml.
+#  Rules: every colour ≥ 4.5:1 against its background (#0c0c0c / #fdfcfa); each
+#  module keeps its hue family in both modes; everything is bold.
+#  The table below mirrors starship.toml (key = palette name, comment = module).
+
+[starship]
+config     = "~/.config/starship.toml"
+light_copy = "~/.local/cache/starship/light.toml"
+style      = "bold, every segment wrapped in [brackets]"
+
+[starship.colors]
+# languages / environment
+mint_leaf          = { dark = "#00d7af", light = "#2a6b5a" }  # aws
+cyan_006           = { dark = "#20b2b2", light = "#1f6a6c" }  # cpp
+bolt_blue          = { dark = "#00afff", light = "#2a5aab" }  # latex
+cornflower_blue    = { dark = "#5f87ff", light = "#4565a8" }  # c standard
+neon_blue          = { dark = "#00d7ff", light = "#23688f" }  # docker
+yellow_003         = { dark = "#808000", light = "#7a5a12" }  # slurm
+bronze_yellow      = { dark = "#b8a830", light = "#6b5a1e" }  # jobs
+avocado            = { dark = "#5f8700", light = "#4d6a1c" }  # python
+imperial_purple    = { dark = "#c05ac0", light = "#6a4a8a" }  # julia
+blood_red          = { dark = "#e0484a", light = "#883327" }  # ruby
+ao                 = { dark = "#3fb83f", light = "#3a6e2a" }  # nodejs
+peaceful_purple    = { dark = "#9a6ae0", light = "#5a3a8a" }  # rust
+aubergine_perl     = { dark = "#a07aff", light = "#5a2a8a" }  # shell
+patriarch          = { dark = "#c060c0", light = "#7a3f7a" }  # memory
+electric_indigo    = { dark = "#8a7aff", light = "#4a3aa8" }  # package (disabled)
+# git
+fuchsia            = { dark = "#ff00ff", light = "#8a3a78" }  # branch
+trusted_purple     = { dark = "#8f7bff", light = "#5a3a9a" }  # remote branch
+cathode_green      = { dark = "#00ff5f", light = "#2f6b35" }  # commit
+light_white        = { dark = "#ffffff", light = "#2d2a27" }  # status
+guppie_green       = { dark = "#00ff87", light = "#3f7a3a" }  # ahead
+rabbit_paws        = { dark = "#c08080", light = "#7a4a44" }  # behind
+greenish_turquoise = { dark = "#00ffaf", light = "#1f6a5a" }  # metrics added
+ice_ice_baby       = { dark = "#00ffd7", light = "#2f7a80" }  # state (rebase, merge…)
+# location / identity
+spring_green       = { dark = "#00d787", light = "#2b6a4a" }  # directory
+maroon             = { dark = "#e25a50", light = "#883327" }  # read-only
+camarone           = { dark = "#4caf50", light = "#2f5a2a" }  # hostname
+bangladesh_green   = { dark = "#2fa8a8", light = "#1f5f5f" }  # username
+orient             = { dark = "#3a9ad9", light = "#1f5a87" }  # root
+# prompt line
+argent             = { dark = "#c0c0c0", light = "#6b6662" }  # cmd duration
+electric_green     = { dark = "#00ff00", light = "#2f6b35" }  # $ success
+light_red          = { dark = "#ff0000", light = "#9b1b30" }  # % error
+guardsman_red      = { dark = "#ff3030", light = "#9b1b30" }  # exit status
+light_yellow       = { dark = "#ffff00", light = "#93681a" }  # sudo
+azure              = { dark = "#0087ff", light = "#2a5aab" }  # time
+# battery: 10% → 100%, red → gold → green
+deep_red           = { dark = "#ff3b3b", light = "#7a1f1f" }
+bright_red         = { dark = "#ff5a4a", light = "#883327" }
+razzmatazz         = { dark = "#ff3d7f", light = "#9b1b4a" }
+windsor_tan        = { dark = "#e08a2a", light = "#955a2a" }
+buddha_gold        = { dark = "#afaf00", light = "#7a6a12" }
+goldenrod          = { dark = "#d7af00", light = "#8a6a10" }
+olive              = { dark = "#878700", light = "#6a6a1a" }
+go_green           = { dark = "#00af5f", light = "#2f6b45" }
+malachite          = { dark = "#00d75f", light = "#2f7040" }
+dark_lime_green    = { dark = "#00af00", light = "#2f6b35" }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  CURSOR (VS Code): the editor
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Live config: ~/Library/Application Support/Cursor/User/settings.json
+#  Follows macOS appearance (window.autoDetectColorScheme = true).
+#    dark  = built-in "Monokai". Theme-scoped overrides ("[Monokai]") swap its
+#            #272822 surfaces for [dark.base]/[dark.ui] and set the terminal
+#            ANSI to Monokai Remastered. Token colours stay Monokai's own.
+#    light = built-in "Default Light Modern" as a base, fully repainted with
+#            "[Default Light Modern]" overrides: [light.ui] surfaces,
+#            [light.ansi] terminal, [light.syntax] token colours.
+#  Font styles per role ([typography.roles]) are global textMateRules, so they
+#  apply in both modes.
+#
+#  Fonts: VS Code can't assign a different family to bold/italic, so Cursor uses
+#  "Monaspace Frankenstein", a merged family in ~/Library/Fonts:
+#    Regular = Xenon, Bold = Krypton, Italic = Radon, Bold Italic = ARGON
+#  Ghostty uses Neon for bold-italic, so the two differ there. Making Cursor
+#  match means rebuilding Frankenstein's Bold Italic from Neon.
+#  Editor and integrated terminal both use Frankenstein (with a deliberately
+#  odd system font second in each stack, so a missing face is obvious).
+
+[cursor]
+dark_theme  = "Monokai"
+light_theme = "Default Light Modern"
+font        = "Monaspace Frankenstein"
+terminal    = { cursor_style = "block", cursor_blink = false, weight = 600, weight_bold = 800 }
+# weights: Cursor's terminal runs heavier than Ghostty (400/700). Left as-is.
