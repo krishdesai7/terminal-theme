@@ -1,0 +1,489 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+# Put everything on the *first* line, right-aligned via $fill, then your input line.
+format = """
+$fill\
+$aws\
+$cpp\
+${custom.latex}\
+${custom.c_standard}\
+$docker_context\
+${env_var.SLURM_JOB_ID}\
+$jobs\
+$git_branch\
+$git_commit\
+$git_metrics\
+$git_state\
+$git_status\
+$hostname\
+$julia\
+$nodejs\
+$python\
+$rust\
+$ruby\
+$shell\
+$battery\
+$memory_usage\
+\n\
+$cmd_duration\
+$directory\
+$status\
+$sudo\
+$time\
+$username\
+$character"""
+
+palette = 'folio_dark'
+
+[palettes.palette]
+maroon = '#800000'                      # #800000 1
+office_green = '#008000'                # #008000 2
+yellow_003 = '#808000'                  # #808000 3
+blue_004 = '#000080'                    # #000080 4
+patriarch = '#800080'                   # #800080 5
+cyan_006 = '#008080'                    # #008080 6
+argent = '#c0c0c0'                      # #c0c0c0 7
+gray = '#808080'                        # #808080 8
+light_red = '#ff0000'                   # #ff0000 9
+electric_green = '#00ff00'              # #00ff00 10
+light_yellow = '#ffff00'                # #ffff00 11
+blue = '#0000ff'                        # #0000ff 12
+fuchsia = '#ff00ff'                     # #ff00ff 13
+aqua = '#00ffff'                        # #00ffff 14
+light_white = '#ffffff'                 # #ffffff 15
+black = '#000000'                       # #000000 16
+fuzzy_wuzzy = '#00005f'                 # #00005f 17
+dark_blue = '#000087'                   # #000087 18
+duke_blue = '#0000af'                   # #0000af 19
+medium_blue = '#0000d7'                 # #0000d7 20
+light_blue_12 = '#0000ff'               # #0000ff 21
+camarone = '#005f00'                    # #005f00 22
+bangladesh_green = '#005f5f'            # #005f5f 23
+orient = '#005f87'                      # #005f87 24
+endeavor = '#005faf'                    # #005faf 25
+science_blue = '#005fd7'                # #005fd7 26
+blue_ribbon = '#005fff'                 # #005fff 27
+ao = '#008700'                          # #008700 28
+deep_sea = '#00875f'                    # #00875f 29
+teal = '#008787'                        # #008787 30
+deep_cerulean = '#0087af'               # #0087af 31
+blue_cola = '#0087d7'                   # #0087d7 32
+azure = '#0087ff'                       # #0087ff 33
+dark_lime_green = '#00af00'             # #00af00 34
+go_green = '#00af5f'                    # #00af5f 35
+dark_cyan = '#00af87'                   # #00af87 36
+bondi_blue = '#00afaf'                  # #00afaf 37
+cerulean = '#00afd7'                    # #00afd7 38
+bolt_blue = '#00afff'                   # #00afff 39
+strong_lime_green = '#00d700'           # #00d700 40
+malachite = '#00d75f'                   # #00d75f 41
+spring_green = '#00d787'                # #00d787 42
+mint_leaf = '#00d7af'                   # #00d7af 43
+jade_glass = '#00d7d7'                  # #00d7d7 44
+neon_blue = '#00d7ff'                   # #00d7ff 45
+venom_green = '$bright_green'           # #00ff00 46
+cathode_green = '#00ff5f'               # #00ff5f 47
+guppie_green = '#00ff87'                # #00ff87 48
+greenish_turquoise = '#00ffaf'          # #00ffaf 49
+ice_ice_baby = '#00ffd7'                # #00ffd7 50
+spanish_sky_blue = '$aqua'              # #00ffff 51
+blood_red = '#5f0000'                   # #5f0000 52
+imperial_purple = '#5f005f'             # #5f005f 53
+peaceful_purple = '#5f0087'             # #5f0087 54
+aubergine_perl = '#5f00af'              # #5f00af 55
+trusted_purple = '#5f00d7'              # #5f00d7 56
+electric_indigo = '#5f00ff'             # #5f00ff 57
+bronze_yellow = '#5f5f00'				        # #5f5f00 58
+
+avocado = '#5f8700'                     # #5f8700 64
+
+cornflower_blue = '#5f87ff'             # #5f87ff 69
+
+deep_red = '#870000'                    # #870000 88
+french_plum = '#87005f'                 # #87005f 89
+
+rabbit_paws = '#875f5f'                 # #875f5f 95
+
+olive = '#878700'                       # #878700 100
+clay_creek = '#87875f'                  # #87875f 101
+
+bright_red = '#af0000'                  # #af0000 124
+
+windsor_tan = '#af5f00'                 # #af5f00 130
+dark_moderate_red = '#af5f5f'           # #af5f5f 131
+
+dark_goldenrod = '#af8700'              # #af8700 136
+
+buddha_gold = '#afaf00'                 # #afaf00 142
+
+guardsman_red = '#d70000'               # #d70000 160
+razzmatazz = '#d7005f'                  # #d7005f 161
+
+goldenrod = '#d7af00'                   # #d7af00 178
+
+
+# Folio dark: same keys, for Monokai black (#0c0c0c). Readable values are kept
+# from [palettes.palette]; the xterm 'dark' shades (built for grey terminals) are
+# brightened within their hue to ≥ 4.5:1. [palettes.palette] stays as the xterm
+# reference table.
+[palettes.folio_dark]
+# languages / environment
+mint_leaf = '#00d7af'           # aws · unchanged
+cyan_006 = '#20b2b2'            # cpp · brightened from #008080
+bolt_blue = '#00afff'           # latex · unchanged
+cornflower_blue = '#5f87ff'     # c standard · unchanged
+neon_blue = '#00d7ff'           # docker · unchanged
+yellow_003 = '#808000'          # slurm · unchanged
+bronze_yellow = '#b8a830'       # jobs · brightened from #5f5f00
+avocado = '#5f8700'             # python · unchanged
+imperial_purple = '#c05ac0'     # julia · brightened from #5f005f
+blood_red = '#e0484a'           # ruby · brightened from #5f0000
+ao = '#3fb83f'                  # nodejs · brightened from #008700
+peaceful_purple = '#9a6ae0'     # rust · brightened from #5f0087
+aubergine_perl = '#a07aff'      # shell · brightened from #5f00af
+patriarch = '#c060c0'           # memory · brightened from #800080
+electric_indigo = '#8a7aff'     # package (disabled) · brightened from #5f00ff
+# git
+fuchsia = '#ff00ff'             # branch · unchanged
+trusted_purple = '#8f7bff'      # remote branch · brightened from #5f00d7
+cathode_green = '#00ff5f'       # commit · unchanged
+light_white = '#ffffff'         # git status · unchanged
+guppie_green = '#00ff87'        # ahead · unchanged
+rabbit_paws = '#c08080'         # behind · brightened from #875f5f
+greenish_turquoise = '#00ffaf'  # metrics added · unchanged
+ice_ice_baby = '#00ffd7'        # state (rebase, merge…) · unchanged
+# location / identity
+spring_green = '#00d787'        # directory · unchanged
+maroon = '#e25a50'              # read-only · brightened from #800000
+camarone = '#4caf50'            # hostname · brightened from #005f00
+bangladesh_green = '#2fa8a8'    # username · brightened from #005f5f
+orient = '#3a9ad9'              # root · brightened from #005f87
+# prompt line
+argent = '#c0c0c0'              # cmd duration · unchanged
+electric_green = '#00ff00'      # $ success · unchanged
+light_red = '#ff0000'           # % error · unchanged
+guardsman_red = '#ff3030'       # exit status · brightened from #d70000
+light_yellow = '#ffff00'        # sudo · unchanged
+azure = '#0087ff'               # time · unchanged
+# battery, low → full (red → gold → green)
+deep_red = '#ff3b3b'            # brightened from #870000
+bright_red = '#ff5a4a'          # brightened from #af0000
+razzmatazz = '#ff3d7f'          # brightened from #d7005f
+windsor_tan = '#e08a2a'         # brightened from #af5f00
+buddha_gold = '#afaf00'         # unchanged
+goldenrod = '#d7af00'           # unchanged
+olive = '#878700'               # unchanged
+go_green = '#00af5f'            # unchanged
+malachite = '#00d75f'           # unchanged
+dark_lime_green = '#00af00'     # unchanged
+
+
+# Folio light: same keys as [palettes.palette], re-tuned for paper (#fdfcfa).
+# Same hue family and intent per key, darkened to earthy pigments; all ≥ 4.5:1.
+# Selected automatically in light mode by the precmd hook in $ZDOTDIR/shell.zsh,
+# which keeps a copy of this file with `palette = 'folio_light'`.
+# Only keys used by modules below are defined.
+[palettes.folio_light]
+# languages / environment
+mint_leaf = '#2a6b5a'           # aws
+cyan_006 = '#1f6a6c'            # cpp
+bolt_blue = '#2a5aab'           # latex
+cornflower_blue = '#4565a8'     # c standard
+neon_blue = '#23688f'           # docker
+yellow_003 = '#7a5a12'          # slurm
+bronze_yellow = '#6b5a1e'       # jobs
+avocado = '#4d6a1c'             # python
+imperial_purple = '#6a4a8a'     # julia
+blood_red = '#883327'           # ruby
+ao = '#3a6e2a'                  # nodejs
+peaceful_purple = '#5a3a8a'     # rust
+aubergine_perl = '#5a2a8a'      # shell
+patriarch = '#7a3f7a'           # memory
+electric_indigo = '#4a3aa8'     # package (disabled)
+# git
+fuchsia = '#8a3a78'             # branch
+trusted_purple = '#5a3a9a'      # remote branch
+cathode_green = '#2f6b35'       # commit
+light_white = '#2d2a27'         # status: white on black → ink on paper
+guppie_green = '#3f7a3a'        # ahead
+rabbit_paws = '#7a4a44'         # behind
+greenish_turquoise = '#1f6a5a'  # metrics added
+ice_ice_baby = '#2f7a80'        # state (rebase, merge…)
+# location / identity
+spring_green = '#2b6a4a'        # directory
+maroon = '#883327'              # read-only
+camarone = '#2f5a2a'            # hostname
+bangladesh_green = '#1f5f5f'    # username
+orient = '#1f5a87'              # root
+# prompt line
+argent = '#6b6662'              # cmd duration: muted ink
+electric_green = '#2f6b35'      # $ success
+light_red = '#9b1b30'           # % error: cochineal
+guardsman_red = '#9b1b30'       # exit status
+light_yellow = '#93681a'        # sudo
+azure = '#2a5aab'               # time
+# battery, low → full (oxblood → ochre → forest)
+deep_red = '#7a1f1f'
+bright_red = '#883327'
+razzmatazz = '#9b1b4a'
+windsor_tan = '#955a2a'
+buddha_gold = '#7a6a12'
+goldenrod = '#8a6a10'
+olive = '#6a6a1a'
+go_green = '#2f6b45'
+malachite = '#2f7040'
+dark_lime_green = '#2f6b35'
+
+
+[fill]
+symbol = ' '
+
+
+[aws]
+format = '[\[$symbol($profile)(\($region\))(\[$duration\])\]]($style)'
+style = 'bold mint_leaf'
+
+
+[cpp]
+disabled = false
+format = '[\[$symbol($version)\]]($style)'
+symbol = '󰙲'
+style = 'bold cyan_006'
+
+
+[custom.latex]
+format = '[\[$symbol\]]($style)'
+symbol = 'TeX'
+style = 'bold bolt_blue'
+detect_extensions = ['tex', 'latex']
+
+
+# Show active C standard by probing the preprocessor
+[custom.c_standard]
+command = '''
+sh -c '
+v=$(printf "" | cc -dM -E -xc - ${CFLAGS} ${CPPFLAGS} 2>/dev/null | awk "/__STDC_VERSION__/ {print \$3}")
+case "$v" in
+  (202400L) echo "2y";;
+  (202311L) echo "23";;
+  (201710L) echo "17";;
+  (201112L) echo "11";;
+  (199901L) echo "99";;
+  (199409L) echo "95";;
+  (*) [ -n "$v" ] && echo "($v)" || echo "(?)";;
+esac
+'
+'''
+when = 'test -n "$(ls *.c 2>/dev/null)"'
+symbol = ''
+format = '[\[$symbol$output\]]($style)'
+style = "bold cornflower_blue"
+
+
+[docker_context]
+format = '[\[$symbol$context\]]($style)'
+style = 'bold neon_blue'
+
+
+[env_var.SLURM_JOB_ID]
+symbol = ""
+format = '[\[$symbol$env_value\]]($style)'
+style = 'bold yellow_003'
+
+
+[jobs]
+format = '[\[$symbol$number\]]($style)'
+symbol = ''
+style = 'bold bronze_yellow'
+
+
+[git_branch]
+format = '[\[$symbol$branch(:$remote_branch)(bold trusted_purple)\]]($style)'
+symbol = ''
+ignore_branches = ['master', 'main']
+style = 'bold fuchsia'
+
+[git_commit]
+format = '[\[\($hash$tag\)\]]($style)'
+style = 'bold cathode_green'
+
+[directory]
+format = '[\[$path\]]($style)([\[$read_only\]]($read_only_style))'
+style = 'bold spring_green'
+read_only_style = 'bold maroon'
+
+[python]
+format = '[\[${symbol}(${version})(\($virtualenv\))\]]($style)'
+symbol = ''
+version_format = '${major}.${minor}'
+python_binary = ['.venv/bin/python']
+style = 'bold avocado'
+detect_folders = [".venv", "venv"]
+
+
+[julia]
+format = '[\[$symbol($version)\]]($style)'
+version_format = '${major}.${minor}'
+style = 'bold imperial_purple'
+
+[memory_usage]
+format = '[\[$symbol!$ram_pct(|$swap_pct)\]]($style)'
+symbol = '󰍛'
+threshold = 50
+disabled = false
+style = 'bold patriarch'
+
+[cmd_duration]
+format = '[\[⏱ $duration\]]($style)'
+min_time = 2000
+style = 'bold argent'
+
+[character]
+success_symbol = '[\$](bold electric_green)'
+error_symbol = '[%](bold light_red)'
+
+[sudo]
+format = '[\[sudo\]]($style)'
+disabled = false
+style = 'bold light_yellow'
+
+
+
+
+[git_status]
+format = '(\[[$all_status]($style)$ahead_behind\])'
+ahead       = '[⇡${count}](bold guppie_green)' 
+behind      = '[⇣${count}](bold rabbit_paws)' 
+diverged    = '↕+$ahead_count -$behind_count'
+conflicted  = ''
+up_to_date  = ''
+untracked   = 'NEW'
+stashed     = 'STSH'
+modified    = 'MOD'
+staged      = 'STG'
+renamed     = 'RENAME'
+deleted     = 'DEL'
+typechanged = 'TYPECHG'
+style = 'bold light_white'
+
+[hostname]
+ssh_symbol = ''
+format = '[\[$ssh_symbol$hostname\]]($style)'
+style = 'bold camarone'
+
+[username]
+format = '([\[$user\]]($style))'
+style_user = 'bold bangladesh_green' # #005f5f 23
+style_root = 'bold orient' # #005f87 24
+aliases = {"krish" = "Krish"}
+
+[package]
+style = 'bold electric_indigo' # #5f00ff 57
+disabled = true
+
+[ruby]
+format = '[\[$symbol($version)\]]($style)'
+version_format = '${major}.${minor}'
+style = 'bold blood_red'
+symbol = ''
+
+[nodejs]
+format = '[\[$symbol($version)\]]($style)'
+version_format = '${major}.${minor}'
+symbol = '󰎙'
+style = 'bold ao' # #008700 28
+detect_extensions = ['js', 'mjs', 'cjs', 'ts']
+detect_files = ['package.json', 'pnpm-lock.yaml', 'yarn.lock']
+detect_folders = ['node_modules']
+
+[battery]
+format = '[\[$symbol$percentage\]]($style)'
+
+[[battery.display]]
+threshold = 10
+discharging_symbol = '󰁺'
+charging_symbol = '󰢜'
+style = 'bold deep_red'
+[[battery.display]]
+threshold = 20
+discharging_symbol = '󰁻'
+charging_symbol = '󰂆'
+style = 'bold bright_red'
+[[battery.display]]
+style = 'bold razzmatazz'
+threshold = 30
+discharging_symbol = '󰁼'
+charging_symbol = '󰂇'
+
+[[battery.display]]
+threshold = 40
+discharging_symbol = '󰁽'
+style = 'bold windsor_tan'
+charging_symbol = '󰂈'
+[[battery.display]]
+threshold = 50
+discharging_symbol = '󰁾'
+style = 'bold buddha_gold'
+charging_symbol = '󰢝'
+[[battery.display]]
+threshold = 60
+style = 'bold goldenrod'
+discharging_symbol = '󰁿'
+charging_symbol = '󰂉'
+
+[[battery.display]]
+threshold = 70
+discharging_symbol = '󰂀'
+style = 'bold olive'
+charging_symbol = '󰢞'
+[[battery.display]]
+threshold = 80
+discharging_symbol = '󰂁'
+style = 'bold go_green'
+charging_symbol = '󰂊'
+[[battery.display]]
+threshold = 90
+discharging_symbol = '󰂂'
+style = 'bold malachite'
+charging_symbol = '󰂋'
+[[battery.display]]
+threshold = 100
+discharging_symbol = '󰁹'
+charging_symbol = '󰂄'
+style = 'bold dark_lime_green'
+
+[status]
+format = '([\[$symbol$status\]]($style))'
+symbol = ''
+not_executable_symbol = '󱪟'
+not_found_symbol = ''
+sigint_symbol = '󰘴+C'
+signal_symbol = ''
+style = 'bold guardsman_red'
+disabled = false
+map_symbol = true
+
+[time]
+format = '[\[$time\]]($style)'
+disabled = false
+use_12hr = true
+time_format = "%-l:%M%P"
+style = 'bold azure'
+
+
+[git_metrics]
+format = '([\[+$added\]]($added_style))([\[-$deleted\]]($deleted_style))'
+added_style = 'bold greenish_turquoise'
+disabled = false
+
+[git_state]
+format = '[\[$state ($progress_current/$progress_total)\]]($style)'
+style = 'bold ice_ice_baby'
+
+[rust]
+format = '[\[$symbol($version)\]]($style)'
+style = 'bold peaceful_purple'
+
+[shell]
+format = '[\[$indicator\]]($style)'
+style = 'bold aubergine_perl'
+disabled = false
