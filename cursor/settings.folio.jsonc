@@ -218,10 +218,17 @@
   "editor.fontVariations": false,
   "editor.fontWeight": 400,
   "editor.tokenColorCustomizations": {
-    // Folio dark: Monokai's own token colours, except docstrings, which are
-    // prose and too loud in string yellow. Ordinary strings stay yellow.
+    // Folio dark: Monokai's own token colours, except strings (a softer
+    // yellow) and docstrings (prose, so quieter still).
     "[Monokai]": {
       "textMateRules": [
+        {
+          "name": "Folio: strings",
+          "scope": "string",
+          "settings": {
+            "foreground": "#cdc27a"
+          }
+        },
         {
           "name": "Folio: docstrings",
           "scope": "string.quoted.docstring, string.quoted.docstring punctuation.definition.string",
