@@ -146,6 +146,7 @@ border = "#3a352f"
 [dark.syntax]  # Monokai's grammar, Remastered values
 default = "#d9d9d9"
 comment = "#75715e"  # classic Monokai comment, a step brighter than ansi 8
+doc_comment = "#a8a184"  # 7.5  muted parchment: docstrings are prose, too loud in string yellow
 keyword = "#f4005f"  # also operators, storage
 type = "#58d1eb"
 function = "#98e024"
@@ -337,7 +338,8 @@ dark_lime_green    = { dark = "#00af00", light = "#2f6b35" }
 #  Follows macOS appearance (window.autoDetectColorScheme = true).
 #    dark  = built-in "Monokai". Theme-scoped overrides ("[Monokai]") swap its
 #            #272822 surfaces for [dark.base]/[dark.ui] and set the terminal
-#            ANSI to Monokai Remastered. Token colours stay Monokai's own.
+#            ANSI to Monokai Remastered. Token colours stay Monokai's own,
+#            except docstrings ([dark.syntax] doc_comment).
 #    light = built-in "Default Light Modern" as a base, fully repainted with
 #            "[Default Light Modern]" overrides: [light.ui] surfaces,
 #            [light.ansi] terminal, [light.syntax] token colours.

@@ -218,6 +218,19 @@
   "editor.fontVariations": false,
   "editor.fontWeight": 400,
   "editor.tokenColorCustomizations": {
+    // Folio dark: Monokai's own token colours, except docstrings, which are
+    // prose and too loud in string yellow. Ordinary strings stay yellow.
+    "[Monokai]": {
+      "textMateRules": [
+        {
+          "name": "Folio: docstrings",
+          "scope": "string.quoted.docstring, string.quoted.docstring punctuation.definition.string",
+          "settings": {
+            "foreground": "#a8a184"
+          }
+        }
+      ]
+    },
     // Folio Light: "the book". Ink by default; the Monaspace face carries
     // keywords/types/functions; colour only for strings, constants, decorators,
     // errors, links and diffs. (Font styles come from the global rules below.)
